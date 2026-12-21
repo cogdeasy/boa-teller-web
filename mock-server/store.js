@@ -19,6 +19,7 @@ var CHANNEL_LABELS = {
   FEE: { label: 'Fee' },
   TRANSFER: { label: 'Transfer' }
 };
+var EOD_CUTOFF_HOUR = 20;
 var HOLD_REASONS = ['CHK-DEP-HOLD', 'LEGAL', 'FRAUD-REVIEW', 'OTHER'];
 
 function pad(n, w) {
@@ -39,9 +40,17 @@ function nyParts(date) {
   return parts;
 }
 
-function businessDate(date) {
+function calendarDate(date) {
   var p = nyParts(date);
   return p.year + '-' + p.month + '-' + p.day;
+}
+
+// As core-banking BankDates.businessDate: postings at or after the 20:00 ET cut-off belong to the next day.
+function businessDate(date) {
+  var p = nyParts(date);
+  var day = Date.UTC(Number(p.year), Number(p.month) - 1, Number(p.day));
+  if (Number(p.hour) >= EOD_CUTOFF_HOUR) { day += 86400000; }
+  return new Date(day).toISOString().slice(0, 10);
 }
 
 function timestamp(date) {
@@ -192,7 +201,7 @@ function post(a, amount, description) {
 
 function transfer(from, to, amount, memo, key, user) {
   var bd = businessDate();
-  var id = 'TRF-' + bd.replace(/-/g, '') + '-' + pad(nextTransferSeq++, 6);
+  var id = 'TRF-' + calendarDate().replace(/-/g, '') + '-' + pad(nextTransferSeq++, 6);
   var suffix = memo ? ' ' + memo.toUpperCase() : '';
   post(from, -amount, 'TRANSFER TO ...' + to.accountNumber.slice(-4) + suffix);
   post(to, amount, 'TRANSFER FROM ...' + from.accountNumber.slice(-4) + suffix);
