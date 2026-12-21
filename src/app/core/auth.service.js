@@ -7,7 +7,11 @@
   AuthService.$inject = ['$http', '$q', '$window', 'APP_CONFIG'];
   function AuthService($http, $q, $window, APP_CONFIG) {
     var STORAGE_KEY = 'boa.teller.session';
-    var session = read();
+    // The Basic credential is the teller's password, so it is held in memory only: never in
+    // localStorage or sessionStorage, where any script in the page could read it. A reload or a
+    // new tab asks the teller to sign in again.
+    var session = null;
+    purgeStoredSession();
 
     return {
       login: login,
@@ -17,12 +21,28 @@
       getAuthorizationHeader: getAuthorizationHeader
     };
 
+    // Removes sessions written by earlier releases, which kept the credential in web storage.
+    function purgeStoredSession() {
+      angular.forEach(['localStorage', 'sessionStorage'], function (name) {
+        try {
+          $window[name].removeItem(STORAGE_KEY);
+        } catch (e) {
+          // storage unavailable: nothing to purge
+        }
+      });
+    }
+
+    // Returns the session while it is younger than the maximum session age; drops it otherwise.
     function read() {
-      try {
-        return angular.fromJson($window.localStorage.getItem(STORAGE_KEY));
-      } catch (e) {
+      if (!session || !session.token) {
         return null;
       }
+      var ageMs = Date.now() - new Date(session.signedInAt).getTime();
+      if (!(ageMs >= 0 && ageMs <= APP_CONFIG.idleTimeoutMinutes * 60 * 1000)) {
+        logout();
+        return null;
+      }
+      return session;
     }
 
     function login(username, password) {
@@ -34,7 +54,6 @@
         skipAuthInterceptor: true
       }).then(function () {
         session = { username: username, role: 'TELLER', token: token, signedInAt: new Date().toISOString() };
-        $window.localStorage.setItem(STORAGE_KEY, angular.toJson(session));
         return session;
       }, function (response) {
         if (response.status === 401) {
@@ -49,27 +68,20 @@
 
     function logout() {
       session = null;
-      $window.localStorage.removeItem(STORAGE_KEY);
+      purgeStoredSession();
     }
 
     function isAuthenticated() {
-      if (!session || !session.token) {
-        return false;
-      }
-      var idleMs = Date.now() - new Date(session.signedInAt).getTime();
-      if (idleMs > APP_CONFIG.idleTimeoutMinutes * 60 * 1000) {
-        logout();
-        return false;
-      }
-      return true;
+      return read() !== null;
     }
 
     function getSession() {
-      return session;
+      return read();
     }
 
     function getAuthorizationHeader() {
-      return session ? 'Basic ' + session.token : null;
+      var current = read();
+      return current ? 'Basic ' + current.token : null;
     }
   }
 })();
