@@ -11,7 +11,7 @@
     $scope.form = { cif: '' };
     $scope.error = null;
     $scope.busy = false;
-    $scope.recent = angular.fromJson($window.localStorage.getItem(RECENT_KEY)) || [];
+    $scope.recent = readRecent();
 
     $scope.lookup = function (cif) {
       cif = (cif || $scope.form.cif || '').replace(/\D/g, '');
@@ -30,6 +30,28 @@
         $scope.busy = false;
       });
     };
+
+    // The list is a convenience kept in the workstation's browser storage; a value this console cannot
+    // read must never stop the lookup screen from rendering, so it is dropped and the list starts empty.
+    function readRecent() {
+      var raw = $window.localStorage.getItem(RECENT_KEY);
+      var list;
+      if (raw === null) {
+        return [];
+      }
+      try {
+        list = angular.fromJson(raw);
+      } catch (e) {
+        list = null;
+      }
+      if (!angular.isArray(list)) {
+        $window.localStorage.removeItem(RECENT_KEY);
+        return [];
+      }
+      return list.filter(function (c) {
+        return c && /^\d{9}$/.test(c.cif) && angular.isString(c.name);
+      }).slice(0, 8);
+    }
 
     function remember(customer) {
       var list = $scope.recent.filter(function (c) { return c.cif !== customer.cif; });
