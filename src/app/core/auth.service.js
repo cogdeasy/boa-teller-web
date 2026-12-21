@@ -53,7 +53,15 @@
     }
 
     function isAuthenticated() {
-      return !!(session && session.token);
+      if (!session || !session.token) {
+        return false;
+      }
+      var idleMs = Date.now() - new Date(session.signedInAt).getTime();
+      if (idleMs > APP_CONFIG.idleTimeoutMinutes * 60 * 1000) {
+        logout();
+        return false;
+      }
+      return true;
     }
 
     function getSession() {

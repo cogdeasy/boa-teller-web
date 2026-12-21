@@ -16,8 +16,8 @@
           <span class="label label-primary boa-label-lg">{{customer.segment}}</span>
           <span class="label boa-label-lg" ng-class="kycClass(customer.kycStatus)">KYC {{customer.kycStatus}}</span>
           <div class="boa-totals">
-            <div><small>Total ledger</small><strong>{{totals.ledger | money}}</strong></div>
-            <div><small>Total available</small><strong>{{totals.available | money}}</strong></div>
+            <div><small>Total deposits (ledger)</small><strong>{{totals.ledger | money}}</strong></div>
+            <div><small>Total deposits (available)</small><strong>{{totals.available | money}}</strong></div>
           </div>
         </div>
       </div>

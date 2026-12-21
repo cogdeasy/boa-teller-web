@@ -10,6 +10,8 @@
       suspenseAccount: '307000555010',
       transactionPageSize: 25,
       defaultHistoryDays: 30,
+      // Branch workstation policy: sign the teller out after this many idle minutes.
+      idleTimeoutMinutes: 15,
       // TODO(BRT-412): remove once the training branch has its own SSO-provisioned users.
       prefillLogin: true,
       defaultUsername: 'teller01',

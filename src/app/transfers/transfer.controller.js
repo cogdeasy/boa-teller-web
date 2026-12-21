@@ -6,6 +6,9 @@
 
   TransferController.$inject = ['$scope', '$stateParams', '$log', 'CoreBankingService', 'AccountNumbers', 'ApiError', 'TRANSFER_ERRORS'];
   function TransferController($scope, $stateParams, $log, CoreBankingService, AccountNumbers, ApiError, TRANSFER_ERRORS) {
+    // One key per visit to the screen, so a double-click or a retry after a timeout cannot post twice.
+    var idempotencyKey = uuid();
+
     $scope.step = 'entry';
     $scope.transfer = blank();
     $scope.error = null;
@@ -20,7 +23,7 @@
         toAccount: '',
         amount: '',
         memo: '',
-        idempotencyKey: uuid()
+        idempotencyKey: idempotencyKey
       };
     }
 
