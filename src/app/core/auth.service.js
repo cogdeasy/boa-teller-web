@@ -26,7 +26,8 @@
     }
 
     function login(username, password) {
-      var token = $window.btoa(username + ':' + password);
+      // btoa only accepts Latin-1; send the credentials as UTF-8 (RFC 7617), which core-banking decodes.
+      var token = $window.btoa($window.unescape($window.encodeURIComponent(username + ':' + password)));
       // core-banking has no session endpoint; verify the credentials (and TELLER role) by reading
       // the branch suspense account, which only staff can see.
       return $http.get(APP_CONFIG.apiBase + '/accounts/' + APP_CONFIG.suspenseAccount, {
