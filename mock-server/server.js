@@ -19,8 +19,8 @@ var app = express();
 app.use(morgan('dev'));
 
 if (CORE_BANKING_URL) {
-  var proxy = require('http-proxy-middleware');
-  app.use('/api/v1', proxy({ target: CORE_BANKING_URL, changeOrigin: true, logLevel: 'warn' }));
+  var createProxyMiddleware = require('http-proxy-middleware').createProxyMiddleware;
+  app.use('/api/v1', createProxyMiddleware({ target: CORE_BANKING_URL, changeOrigin: true, logLevel: 'warn' }));
 } else {
   app.use('/api/v1', require('./api'));
 }
