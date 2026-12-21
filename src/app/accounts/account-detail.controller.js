@@ -4,16 +4,16 @@
   angular.module('boaTeller.accounts')
     .controller('AccountDetailController', AccountDetailController);
 
-  AccountDetailController.$inject = ['$scope', '$stateParams', 'CoreBankingService', 'ApiError', 'APP_CONFIG', 'HOLD_REASONS'];
-  function AccountDetailController($scope, $stateParams, CoreBankingService, ApiError, APP_CONFIG, HOLD_REASONS) {
+  AccountDetailController.$inject = ['$scope', '$stateParams', 'CoreBankingService', 'ApiError', 'APP_CONFIG', 'HOLD_REASONS', 'BusinessDate'];
+  function AccountDetailController($scope, $stateParams, CoreBankingService, ApiError, APP_CONFIG, HOLD_REASONS, BusinessDate) {
     var accountNumber = $stateParams.accountNumber;
 
     $scope.tab = 'transactions';
     $scope.error = null;
     $scope.holdReasons = HOLD_REASONS;
     $scope.filter = {
-      from: moment().subtract(APP_CONFIG.defaultHistoryDays, 'days').format('YYYY-MM-DD'),
-      to: moment().format('YYYY-MM-DD')
+      from: BusinessDate.plusDays(-APP_CONFIG.defaultHistoryDays),
+      to: BusinessDate.today()
     };
     $scope.paging = { page: 0, size: APP_CONFIG.transactionPageSize, total: 0 };
     $scope.hold = newHold();
