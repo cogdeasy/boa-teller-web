@@ -22,6 +22,15 @@
     $scope.loadTransactions = loadTransactions;
     loadTransactions(0);
 
+    // Plain or comma-grouped dollars with up to two decimals; anything else is rejected, never truncated.
+    function parseHoldAmount(entered) {
+      var text = String(entered === undefined || entered === null ? '' : entered).trim();
+      if (!/^(\d+|\d{1,3}(,\d{3})+)(\.\d{1,2})?$/.test(text)) {
+        return NaN;
+      }
+      return parseFloat(text.replace(/,/g, ''));
+    }
+
     function newHold() {
       return { amount: '', reason: 'CHK-DEP-HOLD', releaseOn: moment().add(2, 'days').format('YYYY-MM-DD') };
     }
@@ -56,9 +65,9 @@
     $scope.placeHold = function () {
       $scope.holdError = null;
       $scope.holdResult = null;
-      var amount = parseFloat($scope.hold.amount);
+      var amount = parseHoldAmount($scope.hold.amount);
       if (!(amount > 0)) {
-        $scope.holdError = 'Enter a hold amount greater than zero.';
+        $scope.holdError = 'Enter a hold amount greater than zero, e.g. 1000.00 or 1,000.00.';
         return;
       }
       $scope.placingHold = true;
