@@ -17,7 +17,7 @@
     "start:core-banking": "gulp build && CORE_BANKING_URL=http://localhost:8080 node mock-server/server.js",
     "serve": "node mock-server/server.js",
     "lint": "eslint src/app mock-server test gulpfile.js karma.conf.js",
-    "test": "karma start karma.conf.js --single-run"
+    "test": "karma start karma.conf.js --single-run && node test/server/proxy.test.js"
   },
   "dependencies": {
     "angular": "1.5.8",
@@ -37,7 +37,7 @@
     "gulp": "4.0.2",
     "gulp-angular-templatecache": "2.2.0",
     "gulp-concat": "2.6.1",
-    "http-proxy-middleware": "0.17.4",
+    "http-proxy-middleware": "2.0.12",
     "jasmine-core": "2.8.0",
     "karma": "1.7.1",
     "karma-chrome-launcher": "2.2.0",
