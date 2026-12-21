@@ -11,11 +11,7 @@
       transactionPageSize: 25,
       defaultHistoryDays: 30,
       // Branch workstation policy: sign the teller out after this many idle minutes.
-      idleTimeoutMinutes: 15,
-      // TODO(BRT-412): remove once the training branch has its own SSO-provisioned users.
-      prefillLogin: true,
-      defaultUsername: 'teller01',
-      defaultPassword: 'Teller#2019'
+      idleTimeoutMinutes: 15
     })
     .constant('HOLD_REASONS', [
       { code: 'CHK-DEP-HOLD', label: 'Check deposit hold' },

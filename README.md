@@ -14,7 +14,7 @@ npm install
 npm start          # builds into dist/ and serves http://localhost:3000 with a local core-banking stub
 ```
 
-Sign in as `teller01` / `Teller#2019` (TELLER role). Try CIF `100000001` (Dana Whitfield) or
+Sign in as `teller01` (TELLER role) with the stub password from `mock-server/seed.js`. Try CIF `100000001` (Dana Whitfield) or
 `100000002` (Marcus Oyelaran), or jump straight to account `104000123455`.
 
 | command | what it does |
@@ -91,7 +91,7 @@ restart.
 
 | user | password | role | CIF |
 |---|---|---|---|
-| teller01 | Teller#2019 | TELLER | – |
+| teller01 | see `mock-server/seed.js` | TELLER | – |
 | dana.whitfield | Welcome1! | CUSTOMER | 100000001 |
 | marcus.oyelaran | Welcome1! | CUSTOMER | 100000002 |
 | ops.batch | Ops#Batch1 | OPS | – |

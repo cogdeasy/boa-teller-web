@@ -23,6 +23,9 @@ pipeline {
     stage('Build') {
       steps { sh 'npm run build' }
     }
+    stage('Bundle secret check') {
+      steps { sh 'npm run check:bundle' }
+    }
     stage('Package') {
       when { branch 'main' }
       steps {

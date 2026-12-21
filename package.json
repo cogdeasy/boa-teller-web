@@ -16,7 +16,8 @@
     "start": "gulp build && node mock-server/server.js",
     "start:core-banking": "gulp build && CORE_BANKING_URL=http://localhost:8080 node mock-server/server.js",
     "serve": "node mock-server/server.js",
-    "lint": "eslint src/app mock-server test gulpfile.js karma.conf.js",
+    "check:bundle": "node scripts/check-bundle-secrets.js",
+    "lint": "eslint src/app mock-server test scripts gulpfile.js karma.conf.js",
     "test": "karma start karma.conf.js --single-run"
   },
   "dependencies": {
