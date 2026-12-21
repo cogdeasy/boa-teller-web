@@ -11,9 +11,10 @@ npm run start:core-banking  # proxy /api/v1 to core-banking on :8080 instead of 
 npm test                    # Karma/Jasmine, headless Chrome; export CHROME_BIN if needed
 npm run lint                # ESLint, ES5
 npm run build               # dist/
+npm run check:bundle        # after a build: fails if dist/js/app.js carries sign-in pre-fill or a seed password
 ```
 
-Login: `teller01` / `Teller#2019`. Seed CIFs `100000001`, `100000002`.
+Login: `teller01`, password from the stub's seed users in `mock-server/seed.js`. Seed CIFs `100000001`, `100000002`.
 
 ## Layout
 

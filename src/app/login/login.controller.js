@@ -4,12 +4,9 @@
   angular.module('boaTeller.login')
     .controller('LoginController', LoginController);
 
-  LoginController.$inject = ['$scope', '$state', 'AuthService', 'APP_CONFIG'];
-  function LoginController($scope, $state, AuthService, APP_CONFIG) {
-    $scope.credentials = {
-      username: APP_CONFIG.prefillLogin ? APP_CONFIG.defaultUsername : '',
-      password: APP_CONFIG.prefillLogin ? APP_CONFIG.defaultPassword : ''
-    };
+  LoginController.$inject = ['$scope', '$state', 'AuthService'];
+  function LoginController($scope, $state, AuthService) {
+    $scope.credentials = { username: '', password: '' };
     $scope.error = null;
     $scope.busy = false;
 
