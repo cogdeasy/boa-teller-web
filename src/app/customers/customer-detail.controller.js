@@ -15,9 +15,11 @@
     ]).then(function (results) {
       $scope.customer = results[0];
       $scope.accounts = results[1];
+      // Relationship totals cover deposit accounts only; card balances are liabilities.
+      var deposits = _.filter($scope.accounts, function (a) { return a.productCode.indexOf('DDA-') === 0; });
       $scope.totals = {
-        ledger: _.sumBy($scope.accounts, function (a) { return parseFloat(a.ledgerBalance); }).toFixed(2),
-        available: _.sumBy($scope.accounts, function (a) { return parseFloat(a.availableBalance); }).toFixed(2)
+        ledger: _.sumBy(deposits, 'ledgerBalance'),
+        available: _.sumBy(deposits, 'availableBalance')
       };
     }, function (response) {
       $scope.error = ApiError.from(response);

@@ -45,7 +45,8 @@
         $scope.transactions = result.content;
         $scope.paging.page = result.page;
         $scope.paging.total = result.total;
-        $scope.paging.pages = Math.max(Math.ceil(result.total / result.size), 1);
+        // Whole pages only, so the pager never offers an empty trailing page.
+        $scope.paging.pages = Math.max(Math.floor(result.total / result.size), 1);
       }, function (response) {
         $scope.error = ApiError.from(response);
       }).finally(function () {

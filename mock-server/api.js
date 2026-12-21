@@ -131,6 +131,10 @@ router.post('/accounts/:accountNumber/holds', requireRole('TELLER'), loadAccount
   if (!/^\d{4}-\d{2}-\d{2}$/.test(body.releaseOn || '') || body.releaseOn <= store.businessDate()) {
     return error(res, 400, 'VALIDATION', 'releaseOn must be a future business date');
   }
+  var releaseDay = new Date(body.releaseOn).getDay();
+  if (releaseDay === 0 || releaseDay === 6) {
+    return error(res, 400, 'VALIDATION', 'releaseOn must be a business day (Monday to Friday)');
+  }
   res.status(201).json(store.placeHold(req.account, amount, body.reason, body.releaseOn, req.user.username));
 });
 

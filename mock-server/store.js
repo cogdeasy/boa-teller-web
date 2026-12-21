@@ -3,6 +3,8 @@
 var seed = require('./seed');
 
 var DAYS_OF_HISTORY = 120;
+// Upper bound on free-text search results, as core-banking caps them per deployment.
+var SEARCH_MAX_RESULTS = parseInt(process.env.SEARCH_MAX_RESULTS, 10);
 // Display labels for the teller's Activity (Transactions) tab, keyed by channel code.
 // Zelle transfers were added to the seed data without a matching entry here.
 var CHANNEL_LABELS = {
@@ -163,7 +165,7 @@ function search(q, accountNumber, allowed) {
     return (!accountNumber || t.accountNumber === accountNumber) &&
       allowed(t.accountNumber) &&
       t.description.toLowerCase().indexOf(needle) !== -1;
-  }).reverse().slice(0, 200);
+  }).reverse().slice(0, SEARCH_MAX_RESULTS);
 }
 
 function placeHold(a, amount, reason, releaseOn, user) {
